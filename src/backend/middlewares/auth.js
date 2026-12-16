@@ -11,7 +11,7 @@ async function autenticar(req, _res, next) {
     let payload;
     try {
       payload = jwt.verify(token, config.jwt.secret);
-    } catch (_e) {
+    } catch {
       throw new HttpError(401, 'Sesión expirada. Vuelva a iniciar sesión.');
     }
 

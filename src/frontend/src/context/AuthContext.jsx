@@ -8,7 +8,7 @@ export const useAuth = () => useContext(AuthContext);
 const INACTIVIDAD_MS = 5 * 60 * 1000;
 
 const leerUsuario = () => {
-  try { return JSON.parse(sessionStorage.getItem('cf_user')); } catch (_e) { return null; }
+  try { return JSON.parse(sessionStorage.getItem('cf_user')); } catch { return null; }
 };
 
 export function AuthProvider({ children }) {

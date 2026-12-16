@@ -3,7 +3,7 @@ import { clientesApi, creditosApi } from '../api/services.js';
 import { msgError } from '../api/http.js';
 import { useToast } from '../context/ToastContext.jsx';
 import { hoyISO, sumarDias } from '../utils/format.js';
-import { BTN, BTN_PRIMARIO, Campo, INPUT, Modal } from './ui.jsx';
+import { BTN, Campo, INPUT, Modal } from './ui.jsx';
 
 export default function CreditoModal({ clienteId, onClose, onSaved }) {
   const toast = useToast();
