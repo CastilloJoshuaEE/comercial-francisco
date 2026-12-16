@@ -1,0 +1,25 @@
+﻿
+> comercial-francisco@1.0.1 test
+> npm test -w src/backend
+
+
+> comercial-francisco-api@1.0.1 test
+> jest --config jest.config.js
+
+node.exe : PASS ../../qa/automated-tests/unit/roles.test.js
+En línea: 1 Carácter: 1
++ & "D:\Program Files\nodejs/node.exe" "D:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PASS ../../qa/a...t/roles.test.js:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+PASS ../../qa/automated-tests/unit/saldos.test.js
+PASS ../../qa/automated-tests/unit/validators.test.js
+PASS ../../qa/automated-tests/unit/fechas.test.js
+
+Test Suites: 4 passed, 4 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        1.599 s, estimated 3 s
+Ran all test suites.
+
