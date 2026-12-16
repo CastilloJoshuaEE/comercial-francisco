@@ -1,0 +1,13 @@
+﻿
+> comercial-francisco@1.0.1 lint
+> npm run lint -w src/backend && npm run lint -w src/frontend
+
+
+> comercial-francisco-api@1.0.1 lint
+> eslint .
+
+
+> comercial-francisco-ui@1.0.0 lint
+> eslint .
+
+
