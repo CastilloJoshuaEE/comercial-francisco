@@ -1,0 +1,17 @@
+{
+  "name": "comercial-francisco",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Sistema de control de creditos y abonos de Comercial Francisco",
+  "workspaces": ["src/backend", "src/frontend"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "migrate": "npm run migrate -w src/backend",
+    "seed": "npm run seed -w src/backend",
+    "dev:api": "npm run dev -w src/backend",
+    "dev:ui": "npm run dev -w src/frontend",
+    "build": "npm run build -w src/frontend",
+    "test": "npm test -w src/backend",
+    "lint": "npm run lint -w src/backend && npm run lint -w src/frontend"
+  }
+}

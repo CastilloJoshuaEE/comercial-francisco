@@ -1,0 +1,51 @@
+{
+  "info": { "name": "Comercial Francisco API v1.0.1", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login administrador",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "pm.collectionVariables.set('token', pm.response.json().token);"
+      ] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\"username\":\"fmoreno\",\"password\":\"Admin2026!\"}" } }
+    },
+    {
+      "name": "Login con credenciales invalidas",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 401', () => pm.response.to.have.status(401));"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\"username\":\"fmoreno\",\"password\":\"incorrecta\"}" } }
+    },
+    {
+      "name": "Listar clientes",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "pm.test('es arreglo', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ] } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/clientes" }
+    },
+    {
+      "name": "Registrar cliente con cedula invalida",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 400', () => pm.response.to.have.status(400));"] } }],
+      "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/clientes", "body": { "mode": "raw", "raw": "{\"cedula\":\"123\",\"nombre\":\"Prueba\",\"telefono\":\"0991112233\"}" } }
+    },
+    {
+      "name": "Resumen de cartera",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('status 200', () => pm.response.to.have.status(200));",
+        "pm.test('incluye cartera total', () => pm.expect(pm.response.json()).to.have.property('carteraTotal'));"
+      ] } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/dashboard" }
+    },
+    {
+      "name": "Bitacora de auditoria (administrador)",
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('status 200', () => pm.response.to.have.status(200));"] } }],
+      "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/auditoria" }
+    }
+  ]
+}

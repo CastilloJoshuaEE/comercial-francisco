@@ -1,0 +1,38 @@
+pipeline {
+  agent any
+  tools { nodejs 'node-20' }
+
+  stages {
+    stage('Instalacion') {
+      steps { sh 'npm install' }
+    }
+    stage('Analisis estatico (ESLint)') {
+      steps { sh 'npm run lint' }
+    }
+    stage('Pruebas unitarias (Jest)') {
+      steps { sh 'npm test' }
+    }
+    stage('Construccion de artefactos') {
+      steps {
+        sh 'npm run build'
+        sh 'docker build -f src/backend/Dockerfile -t comercial-francisco-api:1.0.1 .'
+        sh 'docker build -f src/frontend/Dockerfile -t comercial-francisco-ui:1.0.0 .'
+      }
+    }
+    stage('Integridad (SHA-256)') {
+      steps {
+        sh '''
+          mkdir -p release/v1.0.1
+          docker save comercial-francisco-api:1.0.1 -o release/v1.0.1/api-1.0.1.tar
+          docker save comercial-francisco-ui:1.0.0 -o release/v1.0.1/ui-1.0.0.tar
+          sha256sum release/v1.0.1/*.tar > release/v1.0.1/SHA256SUMS
+        '''
+        archiveArtifacts artifacts: 'release/v1.0.1/**', fingerprint: true
+      }
+    }
+  }
+
+  post {
+    failure { echo 'Integracion rechazada: el codigo no supera las pruebas o el analisis estatico.' }
+  }
+}

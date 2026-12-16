@@ -1,0 +1,12 @@
+# Contexto de construccion: raiz del repositorio
+FROM node:20-alpine AS build
+WORKDIR /app/src/frontend
+COPY src/frontend/package.json ./
+RUN npm install
+COPY src/frontend ./
+RUN npm run build
+
+FROM nginx:1.27-alpine
+COPY src/frontend/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/src/frontend/dist /usr/share/nginx/html
+EXPOSE 80

@@ -1,0 +1,19 @@
+# Plantilla de despliegue con variables sustituibles
+aplicacion:
+  nombre: comercial-francisco
+  version: 1.0.1
+base_datos:
+  host: ${DB_HOST}
+  puerto: 5432
+  nombre: ${DB_NAME}
+  usuario: ${DB_USER}
+  clave: ${DB_PASSWORD}
+seguridad:
+  jwt_secret: ${JWT_SECRET}
+  jwt_expira_en: 8h
+  cors_origen: ${CORS_ORIGIN}
+notificaciones:
+  anticipacion_dias_por_defecto: 3   # se administra luego desde el sistema
+imagenes:
+  api: comercial-francisco-api:1.0.1
+  ui: comercial-francisco-ui:1.0.0
