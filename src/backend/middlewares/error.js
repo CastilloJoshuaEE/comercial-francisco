@@ -4,7 +4,7 @@ function noEncontrado(_req, _res, next) {
   next(new HttpError(404, 'Recurso no encontrado.'));
 }
 
-// eslint-disable-next-line no-unused-vars
+
 function manejarErrores(err, _req, res, _next) {
   if (err instanceof HttpError) {
     return res.status(err.status).json({ error: err.message, code: err.code });
